@@ -1,0 +1,12 @@
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+crash.log
+*.tfplan
+*.plan
+# Valores reais (use terraform.tfvars.example como modelo)
+terraform.tfvars
+*.auto.tfvars
+envs/
+# Mantenha .terraform.lock.hcl versionado (gerado por `terraform init`)

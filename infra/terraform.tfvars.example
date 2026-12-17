@@ -1,0 +1,49 @@
+# Copie para terraform.tfvars (ou envs/prod.tfvars) e ajuste. NÃO versione valores reais.
+# Todas as premissas de dimensionamento estão documentadas em variables.tf.
+
+aws_region  = "sa-east-1"
+project     = "concursos"
+environment = "prod"
+
+# --- DNS / TLS ----------------------------------------------------------------
+candidate_portal_hostname = "concursos.exemplo.org.br"
+admin_panel_hostname      = "admin.concursos.exemplo.org.br"
+public_certificate_arn    = "arn:aws:acm:sa-east-1:111122223333:certificate/00000000-0000-0000-0000-000000000000"
+public_zone_id            = "Z0000000000000" # opcional; null = crie os registros à mão
+
+# --- Imagens (tags imutáveis; envie ao ECR antes do apply completo) ------------
+image_tags = {
+  "frontend-candidate" = "1.0.0"
+  "frontend-admin"     = "1.0.0"
+  "bff"                = "1.0.0"
+  "backend-candidate"  = "1.0.0"
+  "backend-admin"      = "1.0.0"
+}
+
+# --- Aplicações -----------------------------------------------------------------
+iam_master_email  = "presidencia@fundaseg.com.br"
+smtp_server       = "smtp.exemplo.org.br"
+smtp_username     = "no-reply@exemplo.org.br"
+smtp_sender_email = "no-reply@exemplo.org.br"
+alarm_email       = "operacao@exemplo.org.br"
+
+# --- Janelas de inscrição (pré-aquecimento automático) ----------------------------
+# Informe as datas do edital. Em ordem cronológica e sem sobreposição.
+# Uma janela por período de inscrição (inclui a abertura e, principalmente, o encerramento).
+registration_windows = [
+  # {
+  #   name  = "concurso-x-inscricoes"
+  #   start = "2027-03-01T08:00:00-03:00"
+  #   end   = "2027-03-31T23:59:00-03:00"
+  # },
+]
+
+# --- Exemplos de ajuste fino (todos opcionais; valores padrão em variables.tf) ----
+# backend_candidate = {
+#   window_min_capacity = 14
+#   max_capacity        = 40
+# }
+# candidate_database = {
+#   window_min_acu = 8
+#   max_acu        = 48
+# }
